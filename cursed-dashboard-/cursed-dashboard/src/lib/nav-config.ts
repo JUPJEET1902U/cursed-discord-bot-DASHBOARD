@@ -14,6 +14,7 @@ import {
   BadgePlus,
   ScrollText,
   Paintbrush,
+  Music2,
 } from "lucide-react";
 
 export interface NavItem {
@@ -26,6 +27,7 @@ export interface NavItem {
 /** Guild-scoped pages backed by the live Railway bot API. */
 export const NAV_ITEMS: NavItem[] = [
   { label: "Overview", href: "/dashboard/overview", icon: LayoutDashboard },
+  { label: "Music", href: "/dashboard/music", icon: Music2 },
   { label: "Control Center", href: "/dashboard/settings", icon: SlidersHorizontal },
   { label: "Bot Appearance", href: "/dashboard/appearance", icon: Paintbrush },
   { label: "Command Prefix", href: "/dashboard/prefix", icon: Command },

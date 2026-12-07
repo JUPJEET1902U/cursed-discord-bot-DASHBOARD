@@ -11,6 +11,7 @@ Discord access token, bot token, MongoDB URI, or API secret.
 - Live bot, MongoDB, guild, AI-provider, and tracked-command status
 - Welcome configuration using the bot's exact seven flat config fields
 - Single-role Autorole configuration with live hierarchy checks
+- Music: live Lavalink player, track search, revision-checked queue ordering, filters, equalizer, guild music settings, and personal MongoDB playlists/history
 - Honest unavailable states for features the bot does not persist or support
 
 ## Local development
@@ -23,6 +24,8 @@ npm run dev
 
 Set `BOT_API_URL` to a running bot origin. `DASHBOARD_API_SECRET` must be the
 same non-empty random value in the dashboard and bot environments.
+
+Music requires the matching `cursed-v3` bot with `CURSED_MUSIC_ENABLED=true`, a private DAVE-compatible Lavalink node, and the existing isolated OAuth/bot configuration. The proxy verifies Manage Guild for each request and forwards only the authenticated Discord actor ID; playback mutations additionally require live voice membership on the bot. The browser never receives the Lavalink password or relay URLs. The page displays unavailable states when the bot, node or library is unavailable. Run `npm run test:music`, `npm run type-check` and `npm run build` before any deployment.
 
 ## Vercel
 

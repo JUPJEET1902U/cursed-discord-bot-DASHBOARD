@@ -1,0 +1,6 @@
+export type Track = {title:string;artist:string;uri:string|null;query:string|null;artwork:string|null;duration:number;isStream:boolean;requesterId:string|null};
+export type Player = {voiceChannelId:string;textChannelId:string|null;connected:boolean;status:"playing"|"paused"|"idle";position:number;volume:number;loop:string;current:Track|null;queue:Track[];queueRevision:string;previous:Track[];filters:Record<string,unknown>;equalizer:{band:number;gain:number}[]};
+export type MusicSettings = {djRoleId:string|null;djOnly:boolean;requestChannelId:string|null;defaultVolume:number;maxVolume:number;maxQueue:number;allowDuplicates:boolean;skipRatio:number;idleSeconds:number;allowedVoiceChannelIds:string[];stayConnected:boolean;fairQueue:boolean;autoplay:boolean;djOnlyCommands:string[]};
+export type MusicState = {available:boolean;nodes:{connected:boolean;players:number|null;playingPlayers:number|null;uptime:number|null;sources:string[]}[];player:Player|null;settings:MusicSettings;commands:string[];directSources:string[];roles:{id:string;name:string}[];channels:{id:string;name:string;type:"voice"|"text"}[]};
+export type LibraryTrack = {query:string;title:string};
+export type MusicLibrary = {playlists:{name:string;tracks:LibraryTrack[]}[];history:(LibraryTrack & {at:string})[]};

@@ -29,5 +29,6 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run test:phase0
+      - run: npm run test:music
       - run: npm run type-check
       - run: npm run build
