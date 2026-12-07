@@ -1,6 +1,7 @@
 import "server-only";
 import { NextResponse, type NextRequest } from "next/server";
 import type { ZodError } from "zod";
+import { readBoundedJson } from "@/lib/bounded-json";
 
 /**
  * Every guild-config payload this app accepts (welcome embeds, autorole
@@ -18,49 +19,20 @@ export type JsonBodyResult =
   | { ok: false; response: NextResponse };
 
 /**
- * Reads and JSON-parses a request body for the guild config PUT routes,
- * rejecting bodies that are too large or aren't valid JSON. `Content-Length`
- * is checked first as a cheap early-out, but it can be missing or spoofed,
- * so the parsed body's serialized size is also checked after the fact.
+ * Reads and parses JSON while enforcing the raw byte limit before parsing.
  */
 export async function readJsonBody(
   request: NextRequest
 ): Promise<JsonBodyResult> {
-  const contentLength = request.headers.get("content-length");
-  if (contentLength && Number(contentLength) > MAX_BODY_BYTES) {
-    return {
-      ok: false,
-      response: NextResponse.json(
-        { error: "Request body is too large." },
-        { status: 413 }
-      ),
-    };
-  }
-
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return {
-      ok: false,
-      response: NextResponse.json(
-        { error: "Request body must be valid JSON." },
-        { status: 400 }
-      ),
-    };
-  }
-
-  if (JSON.stringify(body).length > MAX_BODY_BYTES) {
-    return {
-      ok: false,
-      response: NextResponse.json(
-        { error: "Request body is too large." },
-        { status: 413 }
-      ),
-    };
-  }
-
-  return { ok: true, body };
+  const result = await readBoundedJson(request, MAX_BODY_BYTES);
+  if (result.ok) return result;
+  return {
+    ok: false,
+    response: NextResponse.json(
+      { error: result.status === 413 ? "Request body is too large." : "Request body must be valid JSON." },
+      { status: result.status }
+    ),
+  };
 }
 
 /** Consistent 422 shape for a failed `schema.parse()` across every guild config route. */

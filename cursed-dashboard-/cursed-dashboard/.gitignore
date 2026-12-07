@@ -12,3 +12,14 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 .vercel/
+
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+coverage/
+BACKUPS/

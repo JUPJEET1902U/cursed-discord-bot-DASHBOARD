@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "test:phase0": "node --experimental-strip-types --test test/phase0-bounded-json.test.ts"
   },
   "dependencies": {
     "next": "^15.1.0",
