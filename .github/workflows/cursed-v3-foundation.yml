@@ -1,0 +1,33 @@
+name: CURSED V3 Dashboard CI
+on:
+  push:
+    branches: [cursed-v3]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: cursed-dashboard-/cursed-dashboard
+    env:
+      DASHBOARD_URL: http://localhost:3000
+      NEXTAUTH_SECRET: ci-placeholder-not-a-production-secret
+      DISCORD_CLIENT_ID: "123456789012345678"
+      DISCORD_CLIENT_SECRET: ci-placeholder
+      BOT_API_URL: https://bot.invalid
+      DASHBOARD_API_SECRET: ci-placeholder
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run test:phase0
+      - run: npm run type-check
+      - run: npm run build
